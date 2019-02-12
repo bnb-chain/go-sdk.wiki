@@ -1,3 +1,192 @@
+Table of Contents
+=================      
+* [Notice](#notice)
+* [Create &amp; Post Transaction](#create--post-transaction)
+     * [Create Order](#create-order)
+     * [Cancel Order](#cancel-order)
+     * [Send token](#send-token)
+     * [Freeze token](#freeze-token)
+     * [UnFreeze token](#unfreeze-token)
+     * [Issue token](#issue-token)
+     * [Submit ListTrade Proposal](#submit-listtrade-proposal)
+     * [Vote Proposal](#vote-proposal)
+     * [List Trade pair](#list-trade-pair)
+ * [Query api](#query-api)
+     * [Get Account](#get-account)
+     * [Get Markets](#get-markets)
+     * [Get Depth](#get-depth)
+     * [Get Kline](#get-kline)
+     * [Get Ticker 24h](#get-ticker-24h)
+     * [Get Tokens](#get-tokens)
+     * [Get Trades](#get-trades)
+     * [Get Time](#get-time)
+     * [Get Order](#get-order)
+     * [Get Open Orders](#get-open-orders)
+     * [Get Closed Orders](#get-closed-orders)
+     * [Get Tx](#get-tx)
+## Notice
+
+For read option, each api will need a Query parameter. Each Query parameter we provide a construct function: `NewXXXQuery`.
+We recommend you to use this construct function when you new a Query parameter since the construction only need required parameters,
+and for the optional parameters, you can use `WithXXX` to add it.
+
+## Create & Post Transaction
+
+There is one most important point you should notice that we use int64 to represent a decimal.
+The decimal length is fix 8, which means:
+`100000000` is equal to `1`
+`150000000` is equal to `1.5`
+`1050000000` is equal to `10.5`
+
+For a common transaction, the response is:
+
+- **TxCommitResult**
+  - Ok   **bool**, if the transaction accepted by chain.
+  - Log  **string**, the error message of the transaction.
+  - Hash **string**
+  - Code **int32**, the result code. Zero represent fine.
+  - Data **string**, different kind of transaction return different data message.
+
+### Create Order
+```go
+createOrderResult, err := client.CreateOrder(tradeSymbol, nativeSymbol, txmsg.OrderSide.BUY, 100000000, 100000000, true)
+```
+#### Parameters
+- baseAssetSymbol **string** 
+- quoteAssetSymbol **string**, 
+- op **int8**, options is [1,2], 1 means "BUY", 2 means "SELL".
+- price **int64**
+- quantity **int64**
+- sync **bool**, whether wait chain check this transaction. If true, in most case you will get `Data` field of `TxCommitResult`,
+otherwise, `Data` field of `TxCommitResult` will be empty.
+
+#### Return
+- **CreateOrderResult**
+  - **TxCommitResult**
+  - OrderId **string**, the order id of this order.
+
+
+### Cancel Order
+```go
+cancelOrderResult, err := client.CancelOrder(tradeSymbol, nativeSymbol, createOrderResult.OrderId, createOrderResult.OrderId, true)
+```
+#### Parameters
+- baseAssetSymbol **string**
+- quoteAssetSymbol **string**
+- id **string**, the order id.
+- refId **string**, the order id will be fine.
+- sync **bool**, whether wait chain check this transaction.
+
+#### Return
+- **CancelOrderResult**
+  - **TxCommitResult**
+
+
+### Send token
+```go
+send, err := client.SendToken(testAccount2, nativeSymbol, 10000000000, true)
+```
+#### Parameters
+- dest **txmsg.AccAddress**, the account address of user you want to send to.
+- symbol **string**, the combination of trade symbol and quote symbol.
+- quantity **int64** 
+- sync **bool**, whether wait chain check this transaction.
+
+#### Return
+- **SendTokenResult**
+  - **TxCommitResult**
+
+### Freeze token
+```go
+freeze, err := client.FreezeToken(nativeSymbol, 100000000, true)
+```
+#### Parameters
+- symbol **string**, which kind of token you want to freeze.
+- amount **int64** 
+- sync **bool**, whether wait chain check this transaction.
+
+#### Return
+- **FreezeTokenResult**
+  - **TxCommitResult**
+
+
+### UnFreeze token
+```go
+unFreeze, err := client.UnfreezeToken(nativeSymbol, 100000000, true)
+```
+#### Parameters
+- symbol **string**, which kind of token you want to unfreeze.
+- amount **int64** 
+- sync **bool**, whether wait chain check this transaction.
+
+#### Return
+- **UnfreezeTokenResult**
+  - **TxCommitResult**
+  
+### Issue token
+```go
+issue, err := client.IssueToken("SDK-Token", "sdk", 10000000000000000, true, false)
+```
+#### Parameters
+- name **string**, the name of your token.
+- symbol **string**, a symbol of your token.
+- supply **int64** 
+- sync **bool**, whether wait chain check this transaction.
+- mintable **bool**, whether you want mint token in the future.
+
+#### Return
+- **IssueTokenResult**
+  - **TxCommitResult**
+  - Symbol **string**, the actual symbol of you token.(which will end with three random alphabets).
+
+
+### Submit ListTrade Proposal
+```go
+listTradingProposal, err := client.SubmitListPairProposal("New trading pair", txmsg.ListTradingPairParams{issue.Symbol, nativeSymbol, 1000000000, "my trade", time2.Now().Add(1 * time2.Hour)}, 200000000000, true)
+```
+#### Parameters
+- title **string**, 
+- param **txmsg.ListTradingPairParams**
+  - BaseAssetSymbol  **string**   
+  - QuoteAssetSymbol **string**   
+  - InitPrice        **int64**    
+  - Description      **string**  
+  - ExpireTime       **time.Time**, the expire time you active this list trading pair. 
+- initialDeposit **int64**, the amount of BNB you want deposit for this proposal.
+- sync **bool**, whether wait chain check this transaction.
+#### Return
+- **SubmitProposalResult**
+  - *TxCommitResult*
+  - ProposalId *int64*, the proposal id generated by chain. Useful when you vote or deposit for specified proposal.
+
+### Vote Proposal
+```go
+vote, err := client.VoteProposal(listTradingProposal.ProposalId, txmsg.OptionYes, true)
+```
+#### Parameters
+- proposalID **int64**, the id of the proposal you want to vote.
+- option **txmsg.VoteOption**, vote options: [OptionYes, OptionAbstain, OptionNo,O ptionNoWithVeto]
+- sync bool, whether wait chain check this transaction.
+
+#### Return
+- **VoteProposalResult**
+  - **TxCommitResult**
+  
+### List Trade pair
+```go
+lp,err:=client.ListPair(listTradingProposal.ProposalId,  issue.Symbol,  nativeSymbol, 1000000000, true)
+```
+#### Parameters
+- proposalId **int64**, the proposal id that propose by you or others that want to create a new list trading pair. Make sure the proposal is passed.
+- baseAssetSymbol **string**
+- quoteAssetSymbol **string** 
+- initPrice **int64**
+- sync **bool**,  whether wait chain check this transaction.
+
+#### Return
+- **ListPairResult**
+  - **TxCommitResult**
+
 ## Query api
 
 ### Get Account
@@ -257,166 +446,3 @@ tx, err := client.GetTx(openOrders.Order[0].TransactionHash)
   -	Log  **string**, log info if the transaction failed.
   -	Data **string**, the return result of different kind of transactions.
   -	Code **int32**, the result code of this transaction. Zero represent ok result.
-
-### Notice
-
-For read option, each api will need a Query parameter. Each Query parameter we provide a construct function: `NewXXXQuery`.
-We recommend you to use this construct function when you new a Query parameter since the construction only need required parameters,
-and for the optional parameters, you can use `WithXXX` to add it.
-
-## Create & Post Transaction
-
-There is one most important point you should notice that we use int64 to represent a decimal.
-The decimal length is fix 8, which means:
-`100000000` is equal to `1`
-`150000000` is equal to `1.5`
-`1050000000` is equal to `10.5`
-
-For a common transaction, the response is:
-
-- **TxCommitResult**
-  - Ok   **bool**, if the transaction accepted by chain.
-  - Log  **string**, the error message of the transaction.
-  - Hash **string**
-  - Code **int32**, the result code. Zero represent fine.
-  - Data **string**, different kind of transaction return different data message.
-
-### Create Order
-```go
-createOrderResult, err := client.CreateOrder(tradeSymbol, nativeSymbol, txmsg.OrderSide.BUY, 100000000, 100000000, true)
-```
-#### Parameters
-- baseAssetSymbol **string** 
-- quoteAssetSymbol **string**, 
-- op **int8**, options is [1,2], 1 means "BUY", 2 means "SELL".
-- price **int64**
-- quantity **int64**
-- sync **bool**, whether wait chain check this transaction. If true, in most case you will get `Data` field of `TxCommitResult`,
-otherwise, `Data` field of `TxCommitResult` will be empty.
-
-#### Return
-- **CreateOrderResult**
-  - **TxCommitResult**
-  - OrderId **string**, the order id of this order.
-
-
-### Cancel Order
-```go
-cancelOrderResult, err := client.CancelOrder(tradeSymbol, nativeSymbol, createOrderResult.OrderId, createOrderResult.OrderId, true)
-```
-#### Parameters
-- baseAssetSymbol **string**
-- quoteAssetSymbol **string**
-- id **string**, the order id.
-- refId **string**, the order id will be fine.
-- sync **bool**, whether wait chain check this transaction.
-
-#### Return
-- **CancelOrderResult**
-  - **TxCommitResult**
-
-
-### Send token
-```go
-send, err := client.SendToken(testAccount2, nativeSymbol, 10000000000, true)
-```
-#### Parameters
-- dest **txmsg.AccAddress**, the account address of user you want to send to.
-- symbol **string**, the combination of trade symbol and quote symbol.
-- quantity **int64** 
-- sync **bool**, whether wait chain check this transaction.
-
-#### Return
-- **SendTokenResult**
-  - **TxCommitResult**
-
-### Freeze token
-```go
-freeze, err := client.FreezeToken(nativeSymbol, 100000000, true)
-```
-#### Parameters
-- symbol **string**, which kind of token you want to freeze.
-- amount **int64** 
-- sync **bool**, whether wait chain check this transaction.
-
-#### Return
-- **FreezeTokenResult**
-  - **TxCommitResult**
-
-
-### UnFreeze token
-```go
-unFreeze, err := client.UnfreezeToken(nativeSymbol, 100000000, true)
-```
-#### Parameters
-- symbol **string**, which kind of token you want to unfreeze.
-- amount **int64** 
-- sync **bool**, whether wait chain check this transaction.
-
-#### Return
-- **UnfreezeTokenResult**
-  - **TxCommitResult**
-  
-### Issue token
-```go
-issue, err := client.IssueToken("SDK-Token", "sdk", 10000000000000000, true, false)
-```
-#### Parameters
-- name **string**, the name of your token.
-- symbol **string**, a symbol of your token.
-- supply **int64** 
-- sync **bool**, whether wait chain check this transaction.
-- mintable **bool**, whether you want mint token in the future.
-
-#### Return
-- **IssueTokenResult**
-  - **TxCommitResult**
-  - Symbol **string**, the actual symbol of you token.(which will end with three random alphabets).
-
-
-### Submit ListTrade Proposal
-```go
-listTradingProposal, err := client.SubmitListPairProposal("New trading pair", txmsg.ListTradingPairParams{issue.Symbol, nativeSymbol, 1000000000, "my trade", time2.Now().Add(1 * time2.Hour)}, 200000000000, true)
-```
-#### Parameters
-- title **string**, 
-- param **txmsg.ListTradingPairParams**
-  - BaseAssetSymbol  **string**   
-  - QuoteAssetSymbol **string**   
-  - InitPrice        **int64**    
-  - Description      **string**  
-  - ExpireTime       **time.Time**, the expire time you active this list trading pair. 
-- initialDeposit **int64**, the amount of BNB you want deposit for this proposal.
-- sync **bool**, whether wait chain check this transaction.
-#### Return
-- **SubmitProposalResult**
-  - *TxCommitResult*
-  - ProposalId *int64*, the proposal id generated by chain. Useful when you vote or deposit for specified proposal.
-
-### Vote Proposal
-```go
-vote, err := client.VoteProposal(listTradingProposal.ProposalId, txmsg.OptionYes, true)
-```
-#### Parameters
-- proposalID **int64**, the id of the proposal you want to vote.
-- option **txmsg.VoteOption**, vote options: [OptionYes, OptionAbstain, OptionNo,O ptionNoWithVeto]
-- sync bool, whether wait chain check this transaction.
-
-#### Return
-- **VoteProposalResult**
-  - **TxCommitResult**
-  
-### List Trade pair
-```go
-lp,err:=client.ListPair(listTradingProposal.ProposalId,  issue.Symbol,  nativeSymbol, 1000000000, true)
-```
-#### Parameters
-- proposalId **int64**, the proposal id that propose by you or others that want to create a new list trading pair. Make sure the proposal is passed.
-- baseAssetSymbol **string**
-- quoteAssetSymbol **string** 
-- initPrice **int64**
-- sync **bool**,  whether wait chain check this transaction.
-
-#### Return
-- **ListPairResult**
-  - **TxCommitResult**
