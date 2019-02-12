@@ -325,7 +325,7 @@ tokens, err := client.GetTokens()
 
 ### Get Trades
 ```go
-trades, err := client.GetTrades(api.NewTradesQuery(testAccount1.String()).WithSymbol(tradeSymbol, nativeSymbol))
+trades, err := client.GetTrades(api.NewTradesQuery(testAccount1.String(),true).WithSymbol(tradeSymbol, nativeSymbol))
 ```
 #### Parameters
 - **TradesQuery**, the query object.
@@ -336,6 +336,7 @@ trades, err := client.GetTrades(api.NewTradesQuery(testAccount1.String()).WithSy
   -	Start         **\*int64**, optional.
   -	End           **\*int64**, optional.
   -	Side          **string**, the side of trades, options is ["BUY","SELl""].
+  -     Total         **int**, total number required, 0 for not required and 1 for required; default not required, return total=-1 in response
 #### Returns
 - **Trades**
   - Trade **[]Trade**
@@ -400,7 +401,7 @@ order, err := client.GetOrder("Your Order Id")
 
 ### Get Open Orders
 ```go
-openOrders, err := client.GetOpenOrders(api.NewOpenOrdersQuery(testAccount1.String()))
+openOrders, err := client.GetOpenOrders(api.NewOpenOrdersQuery(testAccount1.String(),true))
 
 ```
 #### Parameters
@@ -409,7 +410,8 @@ openOrders, err := client.GetOpenOrders(api.NewOpenOrdersQuery(testAccount1.Stri
   - Symbol        **string**  
   - Offset        **\*uint32**, optional.
   - Limit         **\*uint32** , optional.
-}
+  - Total         **int** total number required, 0 for not required and 1 for required; default not required, return total=-1 in response
+
 #### Returns
 - **OpenOrders**
   - Order **[]Orde** 
@@ -418,7 +420,7 @@ openOrders, err := client.GetOpenOrders(api.NewOpenOrdersQuery(testAccount1.Stri
 ### Get Closed Orders
 
 ```go
-closedOrders, err := client.GetClosedOrders(api.NewClosedOrdersQuery(testAccount1.String()).WithSymbol(tradeSymbol, nativeSymbol))
+closedOrders, err := client.GetClosedOrders(api.NewClosedOrdersQuery(testAccount1.String(),true).WithSymbol(tradeSymbol, nativeSymbol))
 ```
 #### Parameters
 - **ClosedOrdersQuery**
@@ -426,7 +428,7 @@ closedOrders, err := client.GetClosedOrders(api.NewClosedOrdersQuery(testAccount
   - Symbol        **string**  
   - Offset        **\*uint32**, optional.
   - Limit         **\*uint32** , optional.
-}
+  - Total         **int** total number required, 0 for not required and 1 for required; default not required, return total=-1 in response
 #### Returns
 - **OpenOrders**
   - Order **[]Orde** 
