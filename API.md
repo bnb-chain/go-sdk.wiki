@@ -84,12 +84,10 @@ cancelOrderResult, err := client.CancelOrder(tradeSymbol, nativeSymbol, createOr
 
 ### Send token
 ```go
-send, err := client.SendToken(testAccount2, nativeSymbol, 10000000000, true)
+send, err := client.SendToken([]msg.Transfer{{testAccount2, []types.Coin{{nativeSymbol, 100000000}}}, {testAccount3, []types.Coin{{nativeSymbol, 100000000}}}}, true)
 ```
 #### Parameters
-- dest **txmsg.AccAddress**, the account address of user you want to send to.
-- symbol **string**, the combination of trade symbol and quote symbol.
-- quantity **int64** 
+- transfers **[]Transfer**, the account address of users and coins that you want to send to.
 - sync **bool**, whether wait chain check this transaction.
 
 #### Return
