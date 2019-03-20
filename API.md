@@ -333,8 +333,9 @@ trades, err := client.GetTrades(api.NewTradesQuery(testAccount1.String(),true).W
   -	Limit         **\*uint32**, optional.
   -	Start         **\*int64**, optional.
   -	End           **\*int64**, optional.
-  -	Side          **string**, the side of trades, options is ["BUY","SELl""].
-  -     Total         **int**, total number required, 0 for not required and 1 for required; default not required, return total=-1 in response
+  -	Side          **string**, the side of trades, options is ["BUY","SELL"].
+  - Total         **int**, total number required, 0 for not required and 1 for required; default not required, return total=-1 in response
+
 #### Returns
 - **Trades**
   - Trade **[]Trade**
