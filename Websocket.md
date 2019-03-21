@@ -1,6 +1,14 @@
 # Websocket Client Usage
-
-[TOC]
+- [Websocket Client Usage](#websocket-client-usage)
+  * [Substribe to events](#substribe-to-events)
+    + [**1. New Block Height**](#--1-new-block-height--)
+    + [**2. Order Event**](#--2-order-event--)
+    + [**3. Trade Event**](#--3-trade-event--)
+    + [**4. Market Diff Event**](#--4-market-diff-event--)
+    + [**5. Market Depth  Event**](#--5-market-depth--event--)
+    + [**6. Account  Event**](#--6-account--event--)
+    + [**7. KLine  Event**](#--7-kline--event--)
+    + [**8. Ticker  Event**](#--8-ticker--event--)
 
 ## Substribe to events
 
@@ -19,7 +27,7 @@ err := client.SubscribeBlockHeightEvent(quit, func(event *websocket.BlockHeightE
 
 - **Event Data Structure**
 
-```json
+```python
 type BlockHeightEvent struct {
 	BlockHeight int64 `json:"h"` // The latest block height, "h": 1499405658658,
 }
@@ -27,7 +35,7 @@ type BlockHeightEvent struct {
 
 **Example**:
 
-```json
+```python
 {h: 2867288}
 ```
 
@@ -50,7 +58,7 @@ err = client.SubscribeTradeEvent(tradeSymbol, types.NativeSymbol, quit, func(eve
 
 - **Event Data Structure**
 
-```json
+```python
 type OrderEvent struct {
 	EventType            string       `json:"e"` // Event type for this order
 	EventTime            int64        `json:"E"` // Event height
@@ -75,7 +83,7 @@ type OrderEvent struct {
 
 **Example**:
 
-```json
+```python
  {
     "stream": "orders",
     "data": [{
@@ -115,7 +123,7 @@ err = client.SubscribeTradeEvent(tradeSymbol, types.NativeSymbol, quit, func(eve
 
 - **Event Data Structure**
 
-```json
+```python
 type TradeEvent struct {
 	EventType     string       `json:"e"`  // Event type
 	EventTime     int64        `json:"E"`  // Event height
@@ -133,7 +141,7 @@ type TradeEvent struct {
 
 **Example**:
 
-```json
+```python
 {
     "stream": "trades",
     "data": [{
@@ -166,7 +174,7 @@ err = client.SubscribeMarketDiffEvent(tradeSymbol, types.NativeSymbol, quit, fun
 
 - **Event Data Structure**
 
-```json
+```python
 type MarketDeltaEvent struct {
 	EventType string           `json:"e"` //  Event type
 	EventTime int64            `json:"E"` //  Event height
@@ -178,7 +186,7 @@ type MarketDeltaEvent struct {
 
 **Example**:
 
-```json
+```python
 {
     "stream": "marketDiff",
     "data": {
@@ -215,7 +223,7 @@ err = client.SubscribeMarketDepthEvent(tradeSymbol, types.NativeSymbol, quit, fu
 
 - **Event Data Structure**
 
-```json
+```python
 type MarketDepthEvent struct {
 	LastUpdateID int64    `json:"lastUpdateId"` // "lastUpdateId": 160,
 	Symbol       string    `json:"symbol"`  //  asset symbol
@@ -226,7 +234,7 @@ type MarketDepthEvent struct {
 
 **Example**:
 
-```json
+```python
 {
     "stream": "marketDepth",
     "data": {
@@ -262,7 +270,7 @@ err := client.SubscribeAccountEvent(client.GetKeyManager().GetAddr().String(), q
 
 - **Event Data Structure**
 
-```json
+```python
 type AccountEvent struct {
 	EventType string              `json:"e"` // Event type
 	EventTime int64               `json:"E"` // Event time
@@ -270,7 +278,7 @@ type AccountEvent struct {
 }
 ```
 
-```json
+```python
 type EventAssetBalance struct {
 	Asset  string       `json:"a"` // Asset Symbol
 	Free   types.Fixed8 `json:"f"` // Free amount
@@ -281,7 +289,7 @@ type EventAssetBalance struct {
 
 **Example**:
 
-```json
+```python
 {
     "stream": "accounts",
     "data": [{
@@ -325,7 +333,7 @@ err = client.SubscribeKlineEvent(tradeSymbol, types.NativeSymbol, websocket.OneM
 
 - **Event Data Structure**
 
-```json
+```python
 type KlineEvent struct {
 	EventType string           `json:"e"` // Event type
 	EventTime int64            `json:"E"`  // Event height
@@ -355,7 +363,7 @@ type KlineRecordEvent struct {
 
 **Example**:
 
-```json
+```python
 {
   "stream": "kline_1m",
   "data": {
@@ -396,7 +404,7 @@ err := client.SubscribeAllTickerEvent(quit, func(events []*websocket.TickerEvent
 
 - **Event Data Structure**
 
-```json
+```python
 type TickerEvent struct {
 	EventType          string       `json:"e"` 
 	EventTime          int64        `json:"E"` 
@@ -426,7 +434,7 @@ type TickerEvent struct {
 
 **Example**:
 
-```json
+```python
 {
   "stream": "ticker",
   "data": {
