@@ -5,6 +5,7 @@ Table of Contents
      * [Create Order](#create-order)
      * [Cancel Order](#cancel-order)
      * [Send token](#send-token)
+     * [Mint token](#mint-token)
      * [Freeze token](#freeze-token)
      * [UnFreeze token](#unfreeze-token)
      * [Issue token](#issue-token)
@@ -91,8 +92,20 @@ send, err := client.SendToken([]msg.Transfer{{testAccount2, []types.Coin{{native
 - sync **bool**, whether wait chain check this transaction.
 
 #### Return
-- **SendTokenResult**
+  - **SendTokenResult**
   - **TxCommitResult**
+### Mint token
+```go
+mint, err := client.MintToken(issue.Symbol, 100000000, true)
+```
+#### Parameters
+- symbol **string**, which kind of token you want to freeze.
+- amount **int64** 
+- sync **bool**, whether wait chain check this transaction.
+#### Return
+- **MintTokenResult**
+  - **TxCommitResult**
+
 
 ### Freeze token
 ```go
