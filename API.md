@@ -214,7 +214,7 @@ lockResult,err:=client.TimeLock("testlock",ctypes.Coins{{"BNB",100000000}},int64
 #### Return
 - **TimeLockResult**
   - **TxCommitResult**
-  - LickId *int64*, the index for your locking operation
+  - **LickId**, *int64*, the index for your locking operation
 
 ## Query API
 
