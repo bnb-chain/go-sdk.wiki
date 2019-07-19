@@ -13,6 +13,8 @@ Table of Contents
      * [Vote Proposal](#vote-proposal)
      * [List Trade pair](#list-trade-pair)
      * [Timelock Tokens](#timelock-tokens)
+     * [TimeUnlock Tokens](#timeunlock-tokens)
+
  * [Query api](#query-api)
      * [Get Account](#get-account)
      * [Get Markets](#get-markets)
@@ -215,6 +217,21 @@ lockResult,err:=client.TimeLock("testlock",ctypes.Coins{{"BNB",100000000}},int64
 - **TimeLockResult**
   - **TxCommitResult**
   - **LickId**, *int64*, the index for your locking operation
+
+### TimeUnlock Tokens
+```go
+unlockResult,err:= client.TimeUnLock(lockId,true)
+```
+#### Parameters
+- lockId **int64** : Id of your lock record
+- sync **bool**,  whether wait chain check this transaction.
+
+#### Return
+- **TimeUnLockResult**
+  - **TxCommitResult**
+  - **LickId**, *int64*, the index for your locking operation
+
+
 
 ## Query API
 
