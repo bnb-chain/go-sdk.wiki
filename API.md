@@ -12,6 +12,7 @@ Table of Contents
      * [Submit ListTrade Proposal](#submit-listtrade-proposal)
      * [Vote Proposal](#vote-proposal)
      * [List Trade pair](#list-trade-pair)
+     * [Timelock Tokens](#timelock-tokens)
  * [Query api](#query-api)
      * [Get Account](#get-account)
      * [Get Markets](#get-markets)
@@ -197,6 +198,23 @@ lp,err:=client.ListPair(listTradingProposal.ProposalId,  issue.Symbol,  nativeSy
 #### Return
 - **ListPairResult**
   - **TxCommitResult**
+
+
+
+### Timelock Tokens
+```go
+lockResult,err:=client.TimeLock("testlock",ctypes.Coins{{"BNB",100000000}},int64(time2.Now().Add(65*time2.Second).Unix()),true)
+```
+#### Parameters
+- description **string**, you can put the reason for this lock here.
+- amount **coins**
+- lockTime **int64** : locktime in timestamp
+- sync **bool**,  whether wait chain check this transaction.
+
+#### Return
+- **TimeLockResult**
+  - **TxCommitResult**
+  - LickId *int64*, the index for your locking operation
 
 ## Query API
 
