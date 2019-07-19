@@ -14,6 +14,7 @@ Table of Contents
      * [List Trade pair](#list-trade-pair)
      * [Timelock Tokens](#timelock-tokens)
      * [TimeUnlock Tokens](#timeunlock-tokens)
+     * [TimeRelock Tokens](#timerelock-tokens)
 
  * [Query api](#query-api)
      * [Get Account](#get-account)
@@ -231,6 +232,21 @@ unlockResult,err:= client.TimeUnLock(lockId,true)
   - **TxCommitResult**
   - **LickId**, *int64*, the index for your locking operation
 
+### TimeRelock Tokens
+```go
+relockResult,err:=client.TimeReLock(lockResult.LockId,"testlock",ctypes.Coins{{"BNB",200000000}},int64(time2.Now().Add(65*time2.Second).Unix()),true)
+```
+#### Parameters
+- lockId **int64** : Id of your lock record
+- description **string**, you can put the reason for this lock here.
+- amount **coins**
+- lockTime **int64** : locktime in timestamp
+- sync **bool**,  whether wait chain check this transaction.
+
+#### Return
+- **TimeReLockResult**
+  - **TxCommitResult**
+  - **LickId**, *int64*, the index for your locking operation
 
 
 ## Query API
