@@ -9,6 +9,8 @@ Table of Contents
      * [Freeze token](#freeze-token)
      * [UnFreeze token](#unfreeze-token)
      * [Issue token](#issue-token)
+     * [Burn token](#burn-token)
+     * [Issue token](#issue-token)
      * [Submit ListTrade Proposal](#submit-listtrade-proposal)
      * [Vote Proposal](#vote-proposal)
      * [List Trade pair](#list-trade-pair)
@@ -137,6 +139,21 @@ unFreeze, err := client.UnfreezeToken(nativeSymbol, 100000000, true)
 #### Return
 - **UnfreezeTokenResult**
   - **TxCommitResult**
+
+### Burn token
+```go
+burn, err := client.BurnToken("Client-Token",100000000, true)
+```
+#### Parameters
+- symbol **string**, which kind of token you want to unfreeze.
+- amount **int64** 
+- sync **bool**, whether wait chain check this transaction.
+
+#### Return
+- **BurnTokenResult**
+  - **TxCommitResult**
+  
+
   
 ### Issue token
 ```go
