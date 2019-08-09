@@ -287,7 +287,7 @@ account, err := client.GetAccount("Your address")
 	- FrozenCoins **[]Coin** , the balances of frozen coins
 	- LockedCoins  **[]Coin** , the balances of locked coins
 	- Flags  **int64** ,  the flag info of this account
-}
+
 - BaseAccount - The baseaccount object with the following structure:
 
 	- Number    **int64** , The account number of this user, which is a globally unique number.
