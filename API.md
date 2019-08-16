@@ -551,7 +551,23 @@ records, err := c.GetTimelocks(address)
 #### Returns
 
 - **TimeLockRecord**
-  -     Id **string**, id for this record
+  -     Id  **string**, id for this record
+  -	Description  **string**, timelock description.
+  -	Amount **Coins**, locked amount.
+  -	LockTime **int32**, locked time.
+
+### Get Timelock
+```go
+records, err := c.GetTimelock(address, recordId)
+```
+#### Parameters
+  - address  **string**, the account address who set the timelocks.
+  - recordId  **int32**, id for this record
+
+#### Returns
+
+- **TimeLockRecord**
+  -     Id  **string**, id for this record
   -	Description  **string**, timelock description.
   -	Amount **Coins**, locked amount.
   -	LockTime **int32**, locked time.
