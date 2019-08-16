@@ -31,6 +31,9 @@ Table of Contents
      * [Get Open Orders](#get-open-orders)
      * [Get Closed Orders](#get-closed-orders)
      * [Get Tx](#get-tx)
+     * [Get Timelocks](#get-timelocks)
+     * [Get Timelock](#get-timelock)
+
 ## Notice
 
 For read option, each API will need a Query parameter. Each Query parameter we provide a construct function: `NewXXXQuery`.
@@ -537,3 +540,18 @@ tx, err := client.GetTx(openOrders.Order[0].TransactionHash)
   -	Log  **string**, log info if the transaction failed.
   -	Data **string**, the return result of different kind of transactions.
   -	Code **int32**, the result code of this transaction. Zero represent a good result.
+
+### Get Timelocks
+```go
+records, err := c.GetTimelocks(address)
+```
+#### Parameters
+  - address  **string**, the account address who set the timelocks.
+
+#### Returns
+
+- **TimeLockRecord**
+  -     Id **string** 
+  -	Description  **string**, timelock description.
+  -	Amount **Coins**, locked amount.
+  -	LockTime **int32**, locked time.
