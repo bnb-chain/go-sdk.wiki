@@ -34,6 +34,7 @@ Table of Contents
      * [Get Timelocks](#get-timelocks)
      * [Get Timelock](#get-timelock)
      * [Get Proposals](#get-proposals)
+     * [Get Proposal](#get-proposal)
 
 ## Notice
 
@@ -581,6 +582,25 @@ proposals, err := c.GetProposals(status, 100)
   - status  **string**, the proposal status.
   - limit  **int32**, return limit
 
+#### Returns
+- **TextProposal**
+  -   ProposalID  **int64**, id for this proposal
+  -   Title  ***string*
+  -   Description **string**
+  -   ProposalType **byte**
+  -   VotingPeriod ***time.Duration*
+  -   Status  **string**
+  -   TallyResult **TallyResult**
+  -   SubmitTime  **time.Time**
+  -   TotalDeposit  **Coins**
+  -   VotingStartTime  **time.Time**
+
+### Get Proposal
+```go
+proposals, err := c.GetProposal(int64(10))
+```
+#### Parameters
+  - id  **int64**, the proposal ID.
 #### Returns
 - **TextProposal**
   -   ProposalID  **int64**, id for this proposal
