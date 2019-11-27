@@ -585,7 +585,7 @@ proposals, err := c.GetProposals(status, 100)
 #### Returns
 - **TextProposal**
   -   ProposalID  **int64**, id for this proposal
-  -   Title  ***string*
+  -   Title  **string**
   -   Description **string**
   -   ProposalType **byte**
   -   VotingPeriod ***time.Duration*
@@ -604,7 +604,7 @@ proposals, err := c.GetProposal(int64(10))
 #### Returns
 - **TextProposal**
   -   ProposalID  **int64**, id for this proposal
-  -   Title  ***string*
+  -   Title  **string**
   -   Description **string**
   -   ProposalType **byte**
   -   VotingPeriod ***time.Duration*
