@@ -552,10 +552,10 @@ records, err := c.GetTimelocks(address)
 #### Returns
 
 - **TimeLockRecord**
-  -     Id  **string**, id for this record
-  -	Description  **string**, timelock description.
-  -	Amount **Coins**, locked amount.
-  -	LockTime **int32**, locked time.
+  -  Id  **string**, id for this record
+  -  Description  **string**, timelock description.
+  -  Amount **Coins**, locked amount.
+  -  LockTime **int32**, locked time.
 
 ### Get Timelock
 ```go
