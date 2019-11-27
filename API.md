@@ -583,13 +583,13 @@ proposals, err := c.GetProposals(status, 100)
 
 #### Returns
 - **TextProposal**
-  -     ProposalID  **int64**, id for this proposal
-  -     Title  ***string*
-  -     Description **string**
-  -     ProposalType **byte**
-  -     VotingPeriod ***time.Duration*
-  -     Status  **string**
-  -     TallyResult **TallyResult**
-  -     SubmitTime  **time.Time**
-  -     TotalDeposit  **Coins**
-  -     VotingStartTime  **time.Time**
+  -   ProposalID  **int64**, id for this proposal
+  -   Title  ***string*
+  -   Description **string**
+  -   ProposalType **byte**
+  -   VotingPeriod ***time.Duration*
+  -   Status  **string**
+  -   TallyResult **TallyResult**
+  -   SubmitTime  **time.Time**
+  -   TotalDeposit  **Coins**
+  -   VotingStartTime  **time.Time**
