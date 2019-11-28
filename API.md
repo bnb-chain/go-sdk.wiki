@@ -35,6 +35,7 @@ Table of Contents
      * [Get Timelock](#get-timelock)
      * [Get Proposals](#get-proposals)
      * [Get Proposal](#get-proposal)
+     * [Get TxInfo](#get-txinfo)
 
 ## Notice
 
@@ -538,10 +539,10 @@ tx, err := client.GetTx(openOrders.Order[0].TransactionHash)
 
 #### Returns
 - **TxResult**
-  - Hash **string** 
-  -	Log  **string**, log info if the transaction failed.
-  -	Data **string**, the return result of different kind of transactions.
-  -	Code **int32**, the result code of this transaction. Zero represent a good result.
+  -  Hash **string** 
+  -  Log  **string**, log info if the transaction failed.
+  -  Data **string**, the return result of different kind of transactions.
+  -  Code **int32**, the result code of this transaction. Zero represent a good result.
 
 ### Get Timelocks
 ```go
@@ -613,3 +614,17 @@ proposals, err := c.GetProposal(int64(10))
   -   SubmitTime  **time.Time**
   -   TotalDeposit  **Coins**
   -   VotingStartTime  **time.Time**
+
+### Get TxInfo
+```go
+tx, err := c.TxInfoSearch(fmt.Sprintf("tx.height=%d", testTxHeight), false, 1, 10)
+```
+#### Parameters
+  - txheight  **int64**, the proposal ID.
+
+#### Returns
+- **ResultTx**
+  -  Hash **string** 
+  -  Log  **string**, log info if the transaction failed.
+  -  Data **string**, the return result of different kind of transactions.
+  -  Code **int32**, the result code of this transaction. Zero represent a good result.
