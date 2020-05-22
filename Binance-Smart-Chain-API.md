@@ -170,3 +170,36 @@ _, err := c.QuerySideChainUnbondingDelegations(types.RialtoNet, delAddr)
 - delAddr **types.AccAddress**
 #### Return
 - **[]types.UnbondingDelegation**
+
+### Get SideChain UnBonding Delegations By Validator
+```golang
+_, err := c.GetSideChainUnBondingDelegationsByValidator(types.RialtoNet, valAddr)
+```
+#### Parameters
+- sideChainId **string** , "rialto" for current testnet
+- valAddr **types.ValAddress**
+#### Return
+- **[]types.UnbondingDelegation**
+
+### Get SideChain Redelegations By Validator 
+```golang
+_, err := c.GetSideChainRedelegationsByValidator(types.RialtoNet, valAddr)
+```
+#### Parameters
+- sideChainId **string** , "rialto" for current testnet
+- valAddr **types.ValAddress**
+#### Return
+- **[]types.Redelegation**
+
+### Get SideChain Pool
+
+This function will return the sum of bonded and liquid BNB. 
+```golang
+_, err := c.GetSideChainPool(types.RialtoNet)
+```
+
+#### Parameters
+- sideChainId **string** , "rialto" for current testnet
+
+#### Return
+- ***types.Pool**
