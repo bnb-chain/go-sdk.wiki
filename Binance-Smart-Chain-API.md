@@ -2,7 +2,7 @@
 
 Tag: <https://github.com/binance-chain/go-sdk/releases/tag/bsc_pre_alpha_1.0>
 
-## Staking Transactions
+## Post Staking Transactions with RPC Client
 
 ### Create SideChain Validator
 
@@ -79,3 +79,17 @@ res, err := c.SideChainUnbond(types.RialtoNet, valAddr, amount, rpc.Sync, tx.Wit
 
 #### Return
 - **ResultBroadcastTx**
+
+## Query Staking Info from RPC
+
+### Query SideChain Validator
+```golang
+res, err := c.QuerySideChainValidator(types.RialtoNet, valAddr)
+```
+#### Parameters
+- sideChainId **string** , "rialto" for current testnet
+- valAddr **types.ValAddress**
+
+#### Return
+- **types.Validator**
+
