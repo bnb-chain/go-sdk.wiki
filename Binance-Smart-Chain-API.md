@@ -93,3 +93,13 @@ res, err := c.QuerySideChainValidator(types.RialtoNet, valAddr)
 #### Return
 - **types.Validator**
 
+### Query SideChain Top Validators
+```golang
+validators, err := c.QuerySideChainTopValidators(types.RialtoNet, 5)
+```
+#### Parameters
+- sideChainId **string** , "rialto" for current testnet
+- top **int**
+
+#### Return
+- **[]types.Validator**
