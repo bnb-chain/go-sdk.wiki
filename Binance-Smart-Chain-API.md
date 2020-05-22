@@ -16,7 +16,22 @@ res, err := c.CreateSideChainValidator(amount, des, commissionMsg, sideChainId, 
 - sideChainId **string**
 - sideConsAddr **[]byte**
 - sideFeeAddr **[]byte**
-- syncType **SyncType**, Async= 0, Sync=1, Commit = 2
+- syncType **int**, Async= 0, Sync=1, Commit = 2
+
+#### Return
+- **ResultBroadcastTx**
+
+### Edit SideChain Validator
+
+```golang
+res, err := c.EditSideChainValidator(types.RialtoNet, des, &rate, sideFeeAddr, rpc.Sync, tx.WithChainID(chainId))
+```
+#### Parameters
+- sideChainId **string** 
+- description **msg.Description**
+- commissionRate ** *types.Dec**
+- sideFeeAddr **[]byte**
+- syncType **int**, Async= 0, Sync=1, Commit = 2
 
 #### Return
 - **ResultBroadcastTx**
