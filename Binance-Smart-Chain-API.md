@@ -125,3 +125,17 @@ _, err := c.QuerySideChainDelegations(types.RialtoNet, delAddr)
 - delAddr **types.AccAddress**
 #### Return
 - **[]types.DelegationResponse**
+
+### Query SideChain Redelegation
+```golang
+res, err := c.QuerySideChainRedelegation(types.RialtoNet, delAddr, valSrcAddr, valDstAddr)
+```
+#### Parameters
+- sideChainId **string** , "rialto" for current testnet
+- delAddr **types.AccAddress**
+- valSrcAddr **types.ValAddress**
+- valDstAddr **types.ValAddress**
+
+#### Return
+- ***types.Redelegation**
+
