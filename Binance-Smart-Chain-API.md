@@ -1,3 +1,27 @@
+- [Release](#release)
+- [Post Staking Transactions with RPC Client](#post-staking-transactions-with-rpc-client)
+  * [Create SideChain Validator](#create-sidechain-validator)
+  * [Edit SideChain Validator](#edit-sidechain-validator)
+  * [Delegate BNB](#delegate-bnb)
+  * [Rdelegate BNB](#rdelegate-bnb)
+  * [Unbond BNB](#unbond-bnb)
+- [Query Staking Info from RPC](#query-staking-info-from-rpc)
+  * [Query SideChain Validator](#query-sidechain-validator)
+  * [Query SideChain Top Validators](#query-sidechain-top-validators)
+  * [Query SideChain Delegation](#query-sidechain-delegation)
+  * [Query SideChain Delegations](#query-sidechain-delegations)
+  * [Query SideChain Redelegation](#query-sidechain-redelegation)
+  * [Query SideChain Redelegations](#query-sidechain-redelegations)
+  * [Query SideChain Unbonding Delegation](#query-sidechain-unbonding-delegation)
+  * [Query SideChain Unbonding Delegations](#query-sidechain-unbonding-delegations)
+  * [Get SideChain UnBonding Delegations By Validator](#get-sidechain-unbonding-delegations-by-validator)
+  * [Get SideChain Redelegations By Validator](#get-sidechain-redelegations-by-validator)
+  * [Get SideChain Pool](#get-sidechain-pool)
+  * [Get SideChain Validators Count](#get-sidechain-validators-count)
+   
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 ## Release
 
 Tag: <https://github.com/binance-chain/go-sdk/releases/tag/bsc_pre_alpha_1.0>
