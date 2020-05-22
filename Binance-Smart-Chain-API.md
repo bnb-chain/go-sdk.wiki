@@ -20,8 +20,6 @@
   * [Get SideChain Validators Count](#get-sidechain-validators-count)
    
 
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
 ## Release
 
 Tag: <https://github.com/binance-chain/go-sdk/releases/tag/bsc_pre_alpha_1.0>
