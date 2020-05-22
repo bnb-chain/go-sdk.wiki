@@ -115,3 +115,9 @@ res, err := c.QuerySideChainDelegation(types.RialtoNet, delAddr, valAddr)
 
 #### Return
 - ***types.DelegationResponse**
+
+### Query SideChain Delegations
+```golang
+_, err := c.QuerySideChainDelegations(types.RialtoNet, delAddr)
+```
+
