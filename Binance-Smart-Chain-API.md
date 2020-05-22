@@ -2,6 +2,8 @@
 
 Tag: <https://github.com/binance-chain/go-sdk/releases/tag/bsc_pre_alpha_1.0>
 
+## Staking Transactions
+
 ### Create SideChain Validator
 
 ```golang
@@ -13,7 +15,7 @@ res, err := c.CreateSideChainValidator(amount, des, commissionMsg, sideChainId, 
 - delegation **types.Coin**
 - description **msg.Description** 
 - commission **types.CommissionMsg**
-- sideChainId **string**
+- sideChainId **string**,  "rialto" for current testnet
 - sideConsAddr **[]byte**
 - sideFeeAddr **[]byte**
 - syncType **int**, Async= 0, Sync=1, Commit = 2
@@ -27,10 +29,23 @@ res, err := c.CreateSideChainValidator(amount, des, commissionMsg, sideChainId, 
 res, err := c.EditSideChainValidator(types.RialtoNet, des, &rate, sideFeeAddr, rpc.Sync, tx.WithChainID(chainId))
 ```
 #### Parameters
-- sideChainId **string** 
+- sideChainId **string** , "rialto" for current testnet
 - description **msg.Description**
 - commissionRate ** *types.Dec**
 - sideFeeAddr **[]byte**
+- syncType **int**, Async= 0, Sync=1, Commit = 2
+
+#### Return
+- **ResultBroadcastTx**
+
+### Delegate BNB
+
+```golang
+res, err := c.SideChainDelegate(types.RialtoNet, valAddr, amount, rpc.Sync, tx.WithChainID(chainId))
+```
+#### Parameters
+- sideChainId **string** , "rialto" for current testnet
+- delegation **types.Coin**
 - syncType **int**, Async= 0, Sync=1, Commit = 2
 
 #### Return
