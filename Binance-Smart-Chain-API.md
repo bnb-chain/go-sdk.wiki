@@ -50,3 +50,19 @@ res, err := c.SideChainDelegate(types.RialtoNet, valAddr, amount, rpc.Sync, tx.W
 
 #### Return
 - **ResultBroadcastTx**
+
+### Rdelegate BNB
+
+```golang
+res, err := c.SideChainRedelegate(types.RialtoNet, srcValAddr, dstValAddr, amount, rpc.Sync, tx.WithChainID(chainId))
+```
+#### Parameters
+- sideChainId **string** , "rialto" for current testnet
+- valSrcAddr **types.ValAddress**
+- valDstAddr **types.ValAddress**
+- amount **types.Coin**
+- syncType **int**, Async= 0, Sync=1, Commit = 2
+
+
+#### Return
+- **ResultBroadcastTx**
