@@ -114,4 +114,4 @@ res, err := c.QuerySideChainDelegation(types.RialtoNet, delAddr, valAddr)
 - valAddr **types.ValAddress**
 
 #### Return
-- ** *types.DelegationResponse**
+- ***types.DelegationResponse**
