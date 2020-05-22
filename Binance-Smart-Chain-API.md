@@ -160,3 +160,13 @@ res, err := c.QuerySideChainUnbondingDelegation(types.RialtoNet, valAddr, delAdd
 
 #### Return
 - ***types.UnbondingDelegation**
+
+### Query SideChain Unbonding Delegations
+```golang
+_, err := c.QuerySideChainUnbondingDelegations(types.RialtoNet, delAddr)
+```
+#### Parameters
+- sideChainId **string** , "rialto" for current testnet
+- delAddr **types.AccAddress**
+#### Return
+- **[]types.UnbondingDelegation**
