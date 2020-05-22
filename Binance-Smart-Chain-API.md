@@ -203,3 +203,13 @@ _, err := c.GetSideChainPool(types.RialtoNet)
 
 #### Return
 - ***types.Pool**
+
+### Get SideChain Validators Count
+```golang
+_, err := c.GetSideChainAllValidatorsCount(types.RialtoNet, false)
+``` 
+#### Parameters
+- sideChainId **string** , "rialto" for current testnet
+- jailInvolved **bool**, if true, it will return the total validator count(unjailed and jailed); if false, it will return the unjailed validator count. 
+#### Return
+- **int**
