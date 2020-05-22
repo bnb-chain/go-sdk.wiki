@@ -1,0 +1,22 @@
+## Release
+
+Tag: <https://github.com/binance-chain/go-sdk/releases/tag/bsc_pre_alpha_1.0>
+
+### Create SideChain Validator
+
+```golang
+res, err := c.CreateSideChainValidator(amount, des, commissionMsg, sideChainId, sideConsAddr, sideFeeAddr, rpc.Sync, tx.WithChainID(chainId))
+
+```
+
+#### Parameters
+- delegation **types.Coin**
+- description **msg.Description** 
+- commission **types.CommissionMsg**
+- sideChainId **string**
+- sideConsAddr **[]byte**
+- sideFeeAddr **[]byte**
+- syncType **SyncType**, Async= 0, Sync=1, Commit = 2
+
+#### Return
+- **ResultBroadcastTx**
