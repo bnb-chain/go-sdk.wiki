@@ -103,3 +103,15 @@ validators, err := c.QuerySideChainTopValidators(types.RialtoNet, 5)
 
 #### Return
 - **[]types.Validator**
+
+### Query SideChain Delegation
+```golang
+res, err := c.QuerySideChainDelegation(types.RialtoNet, delAddr, valAddr)
+```
+#### Parameters
+- sideChainId **string** , "rialto" for current testnet
+- delAddr **types.AccAddress**
+- valAddr **types.ValAddress**
+
+#### Return
+- ** *types.DelegationResponse**
