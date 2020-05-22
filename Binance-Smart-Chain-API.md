@@ -66,3 +66,16 @@ res, err := c.SideChainRedelegate(types.RialtoNet, srcValAddr, dstValAddr, amoun
 
 #### Return
 - **ResultBroadcastTx**
+
+### Unbond BNB
+```golang
+res, err := c.SideChainUnbond(types.RialtoNet, valAddr, amount, rpc.Sync, tx.WithChainID(chainId))
+```
+#### Parameters
+- sideChainId **string** , "rialto" for current testnet
+- valAddr **types.ValAddress**
+- amount **types.Coin**
+- syncType **int**, Async= 0, Sync=1, Commit = 2
+
+#### Return
+- **ResultBroadcastTx**
